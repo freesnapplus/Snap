@@ -4,54 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACCESS BREACHED</title>
+<title>Snap+ Gratuit</title>
+<link rel="icon" type="image/png" href="snapplus.png">
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080000;color:#ff2525;
- font-family:monospace;text-align:center;padding:20px;
+* {
+  box-sizing: border-box;
 }
-.box{
- max-width:650px;margin:35px auto;padding:25px 18px;
- background:#160303;border:1px solid red;
- box-shadow:0 0 35px #900;
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #080000;
+  color: #ff2929;
+  font-family: monospace;
+  text-align: center;
 }
-h1{font-size:clamp(28px,8vw,45px);text-shadow:0 0 15px red}
-.alert{background:#a00000;color:white;padding:14px}
-.data{
- text-align:left;border:1px solid #700;
- padding:15px;margin-top:25px;
- line-height:2;color:#ff7777;
- overflow-wrap:anywhere;
+
+.box {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 25px 18px;
+  background: #160303;
+  border: 1px solid red;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #900;
 }
-.bar{height:8px;background:#300;margin:20px 0}
-.progress{height:100%;width:100%;background:red}
-.small{color:#777;font-size:11px;margin-top:25px}
+
+h1 {
+  font-size: clamp(28px, 8vw, 45px);
+  text-shadow: 0 0 15px red;
+}
+
+.alert {
+  background: #a00000;
+  color: white;
+  padding: 14px;
+}
+
+.data {
+  text-align: left;
+  border: 1px solid #700;
+  padding: 15px;
+  margin-top: 25px;
+  line-height: 2;
+  color: #ff7777;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bar {
+  height: 8px;
+  background: #300;
+  margin: 20px 0;
+}
+
+.progress {
+  height: 100%;
+  width: 100%;
+  background: red;
+}
+
+.small {
+  color: #777;
+  font-size: 11px;
+  margin-top: 25px;
+}
 </style>
 </head>
+
 <body>
 <div class="box">
+
 <p>⚠ SYSTEM SECURITY ALERT ⚠</p>
+
 <h1>ACCESS BREACHED</h1>
+
 <div class="alert">SECURITY WARNING</div>
 
 <h2>TOUTES TES DONNÉES<br>ONT ÉTÉ ENVOYÉES</h2>
 
-<div class="bar"><div class="progress"></div></div>
+<div class="bar">
+  <div class="progress"></div>
+</div>
 
-<div class="data">
-IP : 192.0.2.45<br>
-DEVICE : UNKNOWN DEVICE<br>
-SESSION : X-83921<br>
-LOCATION : UNKNOWN<br>
-STATUS : TRANSFER COMPLETE<br>
-FILES : 248 SCANNED<br>
-SECURITY : CRITICAL<br>
-ACCESS : GRANTED
+<div class="data" id="infos">
+  Analyse en cours...
 </div>
 
 <h2>⚠ ACCESS DENIED ⚠</h2>
+
 <p class="small">CONNECTION TERMINATED</p>
+
 </div>
+
+<script>
+async function analyser() {
+  const infos = document.getElementById("infos");
+  const ua = navigator.userAgent;
+
+  let ip = "Indisponible";
+
+  try {
+    const response = await fetch(
+      "https://api.ipify.org?format=json"
+    );
+    const data = await response.json();
+    ip = data.ip;
+  } catch (e) {
+    ip = "Non disponible";
+  }
+
+  let appareil = "Ordinateur ou appareil inconnu";
+
+  if (/iPhone/i.test(ua)) appareil = "iPhone";
+  else if (/iPad/i.test(ua)) appareil = "iPad";
+  else if (/Android/i.test(ua)) appareil = "Android";
+  else if (/Windows/i.test(ua)) appareil = "Windows PC";
+  else if (/Macintosh/i.test(ua)) appareil = "Mac";
+
+  let navigateur = "Inconnu";
+
+  if (/Edg/i.test(ua)) navigateur = "Microsoft Edge";
+  else if (/Firefox/i.test(ua)) navigateur = "Firefox";
+  else if (/Chrome/i.test(ua)) navigateur = "Google Chrome";
+  else if (/Safari/i.test(ua)) navigateur = "Safari";
+
+  let systeme = "Inconnu";
+
+  if (/Android/i.test(ua)) systeme = "Android";
+  else if (/iPhone|iPad/i.test(ua)) systeme = "iOS / iPadOS";
+  else if (/Windows/i.test(ua)) systeme = "Windows";
+  else if (/Mac OS/i.test(ua)) systeme = "macOS";
+
+  infos.textContent = [
+    "IP PUBLIQUE : " + ip,
+    "APPAREIL ESTIMÉ : " + appareil,
+    "SYSTÈME : " + systeme,
+    "NAVIGATEUR : " + navigateur,
+    "ÉCRAN : " + screen.width + " × " + screen.height,
+    "LANGUE : " + navigator.language,
+    "FUSEAU HORAIRE : " +
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+    "HEURE LOCALE : " + new Date().toLocaleTimeString()
+  ].join("\n");
+}
+
+analyser();
+</script>
+
 </body>
 </html>
